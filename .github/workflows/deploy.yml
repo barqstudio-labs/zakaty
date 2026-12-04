@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 concurrency:
@@ -14,16 +14,21 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Fetch site bundle
+      - uses: actions/checkout@v4
+      - name: Sync source into the repository
         run: |
           set -e
-          curl -L --fail -o site.tar.gz "https://drive.usercontent.google.com/download?id=172U5KQEGo0rcB7_Fepa-s1CTo0sjB5z0&export=download&confirm=t"
-          mkdir -p _site
-          tar -xzf site.tar.gz -C _site
-          ls -la _site
+          curl -L --fail -o src.zip "https://drive.usercontent.google.com/download?id=13TMxP1FI_pYVK7S-p5d9BLOtzVtfO7cl&export=download&confirm=t"
+          unzip -qo src.zip
+          rm src.zip
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then git commit -m "Add application source"; git push; fi
+      - run: node tests/zakat.test.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: site
   deploy:
     needs: build
     runs-on: ubuntu-latest
