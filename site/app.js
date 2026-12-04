@@ -114,4 +114,25 @@ $('reset').addEventListener('click', () => {
 
 renderGoldRows();
 update();
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').then((reg) => {
+    const show = () => {
+      if ($('updateBar')) return;
+      const bar = document.createElement('div');
+      bar.id = 'updateBar'; bar.setAttribute('role', 'status');
+      bar.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;background:#0f5c4a;color:#fff;padding:10px 12px;border-radius:10px;display:flex;gap:10px;align-items:center;justify-content:space-between';
+      const m = document.createElement('span'); m.textContent = 'نسخة جديدة متاحة';
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = 'حدّث';
+      b.style.cssText = 'padding:8px 14px;border:0;border-radius:8px;background:#fff;color:#0f5c4a;font:inherit';
+      b.onclick = () => { if (reg.waiting) reg.waiting.postMessage('skipWaiting'); else location.reload(); };
+      bar.append(m, b); document.body.append(bar);
+    };
+    if (reg.waiting && navigator.serviceWorker.controller) show();
+    reg.addEventListener('updatefound', () => {
+      const w = reg.installing;
+      if (w) w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) show(); });
+    });
+  }).catch(() => {});
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (reloaded) return; reloaded = true; location.reload(); });
+}
