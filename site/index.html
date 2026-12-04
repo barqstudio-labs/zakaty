@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>زكاتي — حاسبة زكاة المال والذهب بالجنيه المصري</title>
+<meta name="description" content="حاسبة زكاة المال والذهب والفضة وعروض التجارة بالجنيه المصري. النصاب 85 جرام ذهب عيار 21 حسب دار الإفتاء المصرية، ربع العشر 2.5٪. بياناتك على جهازك فقط وبتشتغل أوفلاين.">
+<meta name="theme-color" content="#0f5c4a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+  <h1>زكاتي</h1>
+  <p>احسب زكاة مالك بالجنيه المصري. أدخل سعر الذهب النهارده، والباقي بيتحسب لوحده.</p>
+</header>
+
+<section class="card" aria-labelledby="h-prices">
+  <h2 id="h-prices">1) الأسعار النهارده</h2>
+  <label>سعر جرام الذهب عيار 21 (جنيه)
+    <input id="goldPrice21" inputmode="decimal" autocomplete="off" placeholder="مثلًا 4000">
+  </label>
+  <label>سعر جرام الفضة (جنيه) <small>(مطلوب لو هتحسب النصاب بالفضة أو عندك فضة)</small>
+    <input id="silverPrice" inputmode="decimal" autocomplete="off" placeholder="مثلًا 50">
+  </label>
+  <p class="hint">السعر بتدخله بإيدك من محل الذهب أو من مصدر بتثق فيه. التطبيق مش بيجيب أسعار من الإنترنت.</p>
+  <fieldset>
+    <legend>النصاب بيتحسب على أساس</legend>
+    <label class="radio"><input type="radio" name="basis" value="gold" checked> الذهب: 85 جرام عيار 21 (المعتمد في دار الإفتاء المصرية)</label>
+    <label class="radio"><input type="radio" name="basis" value="silver"> الفضة: 595 جرام</label>
+  </fieldset>
+</section>
+
+<section class="card" aria-labelledby="h-assets">
+  <h2 id="h-assets">2) اللي معاك</h2>
+  <label>نقود (كاش، حساب بنك، توفير) بالجنيه <input id="cash" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+  <label>عروض تجارة (قيمة البضاعة للبيع) <input id="trade" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+  <label>ديون ليك عند الناس (مضمونة السداد) <input id="receivable" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+  <label>جرامات فضة <input id="silverGrams" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+  <div id="goldRows"></div>
+  <button type="button" id="addGold" class="secondary">+ إضافة ذهب (عيار وجرامات)</button>
+</section>
+
+<section class="card" aria-labelledby="h-debts">
+  <h2 id="h-debts">3) اللي عليك</h2>
+  <label>ديون حالّة عليك (أقساط ومستحقات واجبة السداد) <input id="debts" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+</section>
+
+<section class="card result" id="result" aria-live="polite" aria-labelledby="h-result">
+  <h2 id="h-result">النتيجة</h2>
+  <div id="resultBody"></div>
+  <div class="actions">
+    <button type="button" id="copy">نسخ الملخص</button>
+    <button type="button" id="share" class="secondary">إرسال واتساب</button>
+    <button type="button" id="reset" class="danger">مسح البيانات</button>
+  </div>
+  <p id="status" role="status"></p>
+</section>
+
+<section class="card notes">
+  <h2>ملاحظات مهمة</h2>
+  <ul>
+    <li>الزكاة بتجب لما المال يبلغ النصاب ويكمل سنة هجرية (حول كامل) ويكون زايد عن حاجتك وحاجة اللي بتعولهم. التطبيق بيحسب المبلغ بس، ومش بيتأكد من الحول.</li>
+    <li>القيمة بتتحسب بنسبة العيار من سعر عيار 21. دي طريقة تقريبية وبتتحدد حسب سعر البيع الفعلي.</li>
+    <li>ده أداة مساعدة حسابية مش فتوى. لو حالتك معقدة (شركة، أسهم، عقار مؤجر) اسأل دار الإفتاء أو أهل العلم.</li>
+    <li>بياناتك بتتحفظ على جهازك بس (المتصفح) ومش بتتبعت لأي حد، وتقدر تمسحها بزر «مسح البيانات».</li>
+    <li>الذهب المتخذ زينة: جاء في فتوى دار الإفتاء (رقم 12328): «إن كان اتخاذ الزوجة المذكورة لهذا الذهب زينةً لها أو نَوَت ذلك فلا زكاة عليها فيه ولو لم تلبسه دائمًا ما دام في حدود قدرها الاجتماعي تبعًا للعرف والعادة، وإن كانت نيتها قد انصرفت عن استعماله زينةً لها وجبت فيه الزكاة». الأداة تحسب كل ذهب «ادخار» تلقائيًا، وتقدر تغيّر النية لكل سطر. للحالات الخاصة ارجع لدار الإفتاء.</li>
+  </ul>
+  <p><a href="NOTICE.txt">الإشعارات والترخيص</a> · MIT</p>
+</section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

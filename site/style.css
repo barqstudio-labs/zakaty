@@ -1,0 +1,39 @@
+:root{--g:#0f5c4a;--gold:#b88a1f;--bg:#f4f1ea;--ink:#1d2b27;--mut:#5d6b66;--card:#fff;--line:#d9d3c4}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,"Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+header{background:var(--g);color:#fff;border-radius:14px;padding:18px 18px 16px;margin-bottom:14px}
+h1{margin:0 0 4px;font-size:28px}
+header p{margin:0;opacity:.92}
+h2{margin:0 0 10px;font-size:18px;color:var(--g)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+label{display:block;margin:0 0 12px;font-weight:600}
+label small{font-weight:400;color:var(--mut)}
+input[type=text],input:not([type]),input[inputmode]{display:block;width:100%;margin-top:4px;padding:12px;font-size:18px;border:1px solid var(--line);border-radius:10px;background:#fcfbf8;color:var(--ink);direction:ltr;text-align:right}
+input:focus,button:focus-visible{outline:3px solid #7fc9b3;outline-offset:1px}
+fieldset{border:1px solid var(--line);border-radius:10px;margin:8px 0 0;padding:10px 12px}
+legend{padding:0 6px;font-weight:700}
+.radio{display:flex;gap:8px;align-items:flex-start;font-weight:500;margin:6px 0}
+.radio input{width:20px;height:20px;margin-top:5px;flex:none}
+.hint{color:var(--mut);font-size:14px;margin:4px 0 8px}
+.goldrow{display:grid;grid-template-columns:1fr 1.2fr 1.4fr 44px;gap:8px;align-items:end;margin-bottom:10px}
+.goldrow label{margin:0}
+.goldrow select{width:100%;margin-top:4px;padding:12px 8px;font-size:17px;border:1px solid var(--line);border-radius:10px;background:#fcfbf8}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:12px 16px;min-height:44px;background:var(--g);color:#fff;cursor:pointer}
+button.secondary{background:#e7e1d1;color:var(--ink)}
+button.danger{background:#fff;color:#a32a2a;border:1px solid #d8b4b4}
+.goldrow button{padding:0;background:#fff;color:#a32a2a;border:1px solid #d8b4b4}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.result{border:2px solid var(--g)}
+.big{font-size:30px;font-weight:800;color:var(--g);margin:2px 0 6px;direction:rtl}
+.big.no{color:var(--gold)}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+td{padding:6px 0;border-bottom:1px dashed var(--line)}
+td:last-child{text-align:left;direction:ltr;white-space:nowrap}
+.warn{background:#fff6e0;border:1px solid #ecd391;border-radius:10px;padding:10px;margin:8px 0}
+.notes li{margin-bottom:6px;color:var(--mut)}
+a{color:var(--g)}
+#status{min-height:1.4em;color:var(--g);margin:8px 0 0}
+@media (max-width:520px){.goldrow{grid-template-columns:1fr 1fr 44px}.goldrow label:nth-of-type(3){grid-column:1/-1;order:5}.goldrow button{align-self:end}}
+@media (max-width:420px){.big{font-size:26px}}
