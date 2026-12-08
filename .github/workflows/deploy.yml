@@ -15,16 +15,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Sync source into the repository
-        run: |
-          set -e
-          curl -L --fail -o src.zip "https://drive.usercontent.google.com/download?id=13TMxP1FI_pYVK7S-p5d9BLOtzVtfO7cl&export=download&confirm=t"
-          unzip -qo src.zip
-          rm src.zip
-          git config user.name "github-actions"
-          git config user.email "actions@users.noreply.github.com"
-          git add -A
-          if ! git diff --cached --quiet; then git commit -m "Add application source"; git push; fi
       - run: node tests/zakat.test.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
