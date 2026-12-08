@@ -3,7 +3,7 @@ import { calculate, num, GOLD_NISAB_G, SILVER_NISAB_G } from './zakat.js';
 const KEY = 'zakaty:v1';
 const $ = (id) => document.getElementById(id);
 const fields = ['goldPrice21', 'silverPrice', 'cash', 'trade', 'receivable', 'silverGrams', 'debts'];
-const fmt = (v) => new Intl.NumberFormat('en-US', { maximumFractionDigits: 2, minimumFractionDigits: 0 }).format(v);
+const fmt = (v) => new Intl.NumberFormat('ar-EG', { maximumFractionDigits: 2, minimumFractionDigits: 0 }).format(v);
 const egp = (v) => fmt(v) + ' جنيه';
 
 let state = { basis: 'gold', gold: [] };
