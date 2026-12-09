@@ -10,6 +10,15 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="style.css">
+<style>
+.dlg{border:1px solid var(--line);border-radius:var(--radius);padding:0;width:min(420px,92vw);background:var(--card);color:var(--ink)}
+.dlg::backdrop{background:rgba(20,29,25,.38)}
+.dlg-form{display:flex;flex-direction:column;gap:var(--s-3);padding:var(--s-4)}
+.dlg-text{margin:0;font-size:15px;line-height:1.7}
+.dlg-actions{display:flex;gap:var(--s-2);flex-wrap:wrap}
+.dlg-actions button{flex:1 1 140px}
+</style>
+
 </head>
 <body>
 <main>
@@ -69,6 +78,15 @@
   <p><a href="NOTICE.txt">الإشعارات والترخيص</a> · MIT</p>
 </section>
 </main>
+<dialog id="confirmDialog" class="dlg">
+  <form method="dialog" class="dlg-form">
+    <p id="confirmText" class="dlg-text"></p>
+    <div class="dlg-actions">
+      <button class="danger" value="yes" type="submit">امسح البيانات</button>
+      <button class="secondary" value="no" type="button" id="confirmNo">إلغاء</button>
+    </div>
+  </form>
+</dialog>
 <script type="module" src="app.js"></script>
 </body>
 </html>
