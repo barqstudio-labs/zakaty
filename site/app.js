@@ -3,6 +3,7 @@ import { calculate, num, GOLD_NISAB_G, SILVER_NISAB_G } from './zakat.js';
 const KEY = 'zakaty:v1';
 const $ = (id) => document.getElementById(id);
 const fields = ['goldPrice21', 'silverPrice', 'cash', 'trade', 'receivable', 'silverGrams', 'debts'];
+const arNum = (v) => String(v).replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
 const fmt = (v) => new Intl.NumberFormat('ar-EG', { maximumFractionDigits: 2, minimumFractionDigits: 0 }).format(v);
 const egp = (v) => fmt(v) + ' جنيه';
 
@@ -21,7 +22,7 @@ function renderGoldRows() {
     const l1 = document.createElement('label');
     l1.append('العيار');
     const sel = document.createElement('select');
-    [24, 21, 18, 14].forEach((k) => { const o = document.createElement('option'); o.value = k; o.textContent = 'عيار ' + k; if (Number(g.karat) === k) o.selected = true; sel.append(o); });
+    [24, 21, 18, 14].forEach((k) => { const o = document.createElement('option'); o.value = k; o.textContent = 'عيار ' + arNum(k); if (Number(g.karat) === k) o.selected = true; sel.append(o); });
     sel.addEventListener('change', () => { state.gold[i].karat = Number(sel.value); save(); update(); });
     l1.append(sel);
     const l2 = document.createElement('label');
@@ -50,8 +51,8 @@ function summaryText(r) {
   lines.push('إجمالي المال: ' + egp(r.gross));
   if (r.debts) lines.push('ديون حالّة: ' + egp(r.debts));
   lines.push('الصافي: ' + egp(r.net));
-  lines.push('النصاب: ' + egp(r.nisab) + (r.basis === 'silver' ? ' (595 جرام فضة)' : ' (85 جرام ذهب عيار 21)'));
-  lines.push(r.reached ? 'الزكاة الواجبة (2.5٪): ' + egp(r.due) : 'لم يبلغ النصاب، لا زكاة الآن.');
+  lines.push('النصاب: ' + egp(r.nisab) + (r.basis === 'silver' ? ' (٥٩٥ جرام فضة)' : ' (٨٥ جرام ذهب عيار ٢١)'));
+  lines.push(r.reached ? 'الزكاة الواجبة (٢٫٥٪): ' + egp(r.due) : 'لم يبلغ النصاب، لا زكاة الآن.');
   lines.push('أداة حسابية مش فتوى، والحول لازم تتأكد منه بنفسك.');
   return lines.join('\n');
 }
@@ -66,7 +67,7 @@ function update() {
   body.textContent = '';
   const add = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; e.textContent = text; body.append(e); return e; };
   if (r.priceMissing) {
-    add('div', 'warn', r.basis === 'silver' ? 'اكتب سعر جرام الفضة عشان النصاب يتحسب.' : 'اكتب سعر جرام الذهب عيار 21 عشان النصاب يتحسب.');
+    add('div', 'warn', r.basis === 'silver' ? 'اكتب سعر جرام الفضة عشان النصاب يتحسب.' : 'اكتب سعر جرام الذهب عيار ٢١ عشان النصاب يتحسب.');
   }
   if (r.invalid.length) add('div', 'warn', 'في خانة قيمتها مش مفهومة (اكتب أرقام موجبة بس، والفاصلة للآلاف مسموحة). الحساب تحت ما بيحسبش الخانة دي.');
   if (!r.priceMissing) {
@@ -76,7 +77,7 @@ function update() {
   }
   const need = [];
   const hasGold = state.gold.some((g) => num(g.grams) > 0);
-  if (hasGold && num($('goldPrice21').value) <= 0) need.push('ذهبك محتاج سعر عيار 21.');
+  if (hasGold && num($('goldPrice21').value) <= 0) need.push('ذهبك محتاج سعر عيار ٢١.');
   if (num($('silverGrams').value) > 0 && num($('silverPrice').value) <= 0) need.push('فضتك محتاجة سعر الجرام.');
   need.forEach((m) => add('div', 'warn', m));
   const tbl = document.createElement('table');
@@ -85,7 +86,7 @@ function update() {
     a.textContent = k; b.textContent = (v < 0 ? '-' : '') + fmt(Math.abs(v)); tr.append(a, b); tbl.append(tr);
   });
   body.append(tbl);
-  add('p', 'hint', 'النصاب = ' + (r.basis === 'silver' ? SILVER_NISAB_G + ' جرام فضة' : GOLD_NISAB_G + ' جرام ذهب عيار 21') + ' × سعر الجرام اللي كتبته. المعدل 2.5٪.');
+  add('p', 'hint', 'النصاب = ' + (r.basis === 'silver' ? arNum(SILVER_NISAB_G) + ' جرام فضة' : arNum(GOLD_NISAB_G) + ' جرام ذهب عيار ٢١') + ' × سعر الجرام اللي كتبته. المعدل ٢٫٥٪.');
 }
 
 fields.forEach((f) => {
