@@ -105,12 +105,29 @@ $('copy').addEventListener('click', async () => {
 $('share').addEventListener('click', () => {
   window.open('https://wa.me/?text=' + encodeURIComponent(summaryText(lastResult)), '_blank', 'noopener');
 });
+const confirmDialog = $('confirmDialog');
+function askConfirm(text, onYes) {
+  $('confirmText').textContent = text;
+  const run = () => {
+    confirmDialog.removeEventListener('close', run);
+    if (confirmDialog.returnValue === 'yes') onYes();
+  };
+  confirmDialog.addEventListener('close', run);
+  if (typeof confirmDialog.showModal === 'function') confirmDialog.showModal();
+  else confirmDialog.setAttribute('open', '');
+}
+$('confirmNo').addEventListener('click', () => {
+  if (typeof confirmDialog.close === 'function') confirmDialog.close('no');
+  else confirmDialog.removeAttribute('open');
+});
+
 $('reset').addEventListener('click', () => {
-  if (!confirm('تمسح كل البيانات المحفوظة على الجهاز؟')) return;
-  state = { basis: 'gold', gold: [] }; try { localStorage.removeItem(KEY); } catch { /* ignore */ }
-  fields.forEach((f) => { $(f).value = ''; });
-  document.querySelectorAll('input[name=basis]').forEach((r) => { r.checked = r.value === 'gold'; });
-  renderGoldRows(); update(); status('اتمسحت البيانات.');
+  askConfirm('تمسح كل البيانات المحفوظة على الجهاز؟', () => {
+    state = { basis: 'gold', gold: [] }; try { localStorage.removeItem(KEY); } catch { /* ignore */ }
+    fields.forEach((f) => { $(f).value = ''; });
+    document.querySelectorAll('input[name=basis]').forEach((r) => { r.checked = r.value === 'gold'; });
+    renderGoldRows(); update(); status('اتمسحت البيانات.');
+  });
 });
 
 renderGoldRows();
