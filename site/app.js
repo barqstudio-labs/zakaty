@@ -28,7 +28,7 @@ function renderGoldRows() {
     const l2 = document.createElement('label');
     l2.append('الجرامات');
     const inp = document.createElement('input');
-    inp.setAttribute('inputmode', 'decimal'); inp.setAttribute('autocomplete', 'off'); inp.placeholder = '0';
+    inp.setAttribute('inputmode', 'decimal'); inp.setAttribute('autocomplete', 'off'); inp.placeholder = '٠';
     inp.value = g.grams || '';
     inp.addEventListener('input', () => { state.gold[i].grams = inp.value; save(); update(); });
     l2.append(inp);
