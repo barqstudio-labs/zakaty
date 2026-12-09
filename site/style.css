@@ -5,8 +5,8 @@ src:url(data:font/woff2;base64,d09GMgABAAAAAHrEABUAAAAA+eQAAHpNAAEAAAAAAAAAAAAAA
 :root{
   --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:20px;--s-6:24px;--s-8:32px;
   --bg:#f5f7f4;--bg-2:#eaefe9;--card:#ffffff;
-  --ink:#141d19;--muted:#5c6b64;--ink-3:#8a978f;
-  --brand:#0f5c4a;--brand-deep:#0a3f33;--brand-soft:#e2efe9;--brand-line:#bcd9cd;
+  --ink:#141d19;--muted:#5c6b64;--ink-3:#64706a;
+  --brand:#235c36;--brand-deep:#143d22;--brand-soft:#e6f5eb;--brand-line:#b9dac4;
   --gold:#8a6412;--gold-soft:#fbf1d8;--gold-line:#e6d3a2;
   --line:#e2e8e3;--line-strong:#cdd8d1;
   --bad:#a3231c;--bad-soft:#fbe7e5;
@@ -15,14 +15,16 @@ src:url(data:font/woff2;base64,d09GMgABAAAAAHrEABUAAAAA+eQAAHpNAAEAAAAAAAAAAAAAA
 }
 @media (prefers-color-scheme: dark){
   :root{
+    color-scheme:dark;
     --bg:#0e1412;--bg-2:#161e1b;--card:#141c19;
     --ink:#e9f1ec;--muted:#9dadA4;--ink-3:#7f8d85;
-    --brand:#5cc0a0;--brand-deep:#8fdcc0;--brand-soft:#0d2721;--brand-line:#1f4438;
+    --brand:#67c185;--brand-deep:#9fdbb3;--brand-soft:#0e2014;--brand-line:#26402f;
     --gold:#e2b45f;--gold-soft:#2a2213;--gold-line:#4a3a1b;
     --line:#233029;--line-strong:#31413a;
     --bad:#f1998f;--bad-soft:#2e1715;
     --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
   }
+  header .logo svg *{stroke:#0b1512}
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
