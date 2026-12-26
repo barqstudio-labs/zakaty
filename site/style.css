@@ -125,3 +125,7 @@ input[type="range"] { height: 44px !important; }
     scroll-behavior: auto !important;
   }
 }
+
+/* a11y: notes links + radio labels */
+section.notes p a, .notes p a { display: inline-flex !important; align-items: center !important; min-height: 44px !important; }
+label.radio { min-height: 44px !important; display: flex !important; align-items: center !important; }
